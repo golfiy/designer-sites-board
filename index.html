@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>80 Sites for Designers</title>
+  <style>
+    :root {
+      --bg: #fff;
+      --fg: #050505;
+      --muted: #6a6a6a;
+      --line: #0a0a0a;
+      --soft: #efefef;
+      --pad: 20px;
+      --header: 128px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Helvetica, Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    body {
+      padding: var(--pad);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .shell {
+      height: calc(100vh - (var(--pad) * 2));
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-rows: var(--header) 1fr;
+      background: #fff;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) auto;
+      gap: 18px;
+      padding: 16px 18px 12px;
+      min-height: 0;
+    }
+
+    .title {
+      min-width: 0;
+      display: grid;
+      align-content: space-between;
+      gap: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 42px;
+      line-height: .92;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .meta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .tabs {
+      align-self: end;
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      max-width: 760px;
+    }
+
+    .tab {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--fg);
+      font: 700 11px/1 Helvetica, Arial, sans-serif;
+      text-transform: uppercase;
+      padding: 9px 11px;
+      cursor: pointer;
+      min-height: 30px;
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--fg);
+      color: #fff;
+    }
+
+    main {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(270px, 31vw);
+    }
+
+    .content,
+    .aside {
+      min-height: 0;
+      padding: 18px;
+    }
+
+    .content {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 14px;
+    }
+
+    .aside {
+      border-left: 1px solid var(--line);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 12px;
+      background: #fff;
+    }
+
+    .kicker {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .section-title {
+      margin: 5px 0 0;
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .intro {
+      margin: 8px 0 0;
+      max-width: 560px;
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .links {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(190px, 1fr));
+      gap: 5px 12px;
+      align-content: start;
+    }
+
+    .links.all {
+      grid-template-columns: repeat(4, minmax(145px, 1fr));
+      gap: 4px 8px;
+    }
+
+    .link {
+      min-width: 0;
+      border-top: 1px solid var(--line);
+      padding-top: 5px;
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 6px;
+      align-items: start;
+    }
+
+    .index {
+      font-size: 9px;
+      line-height: 1.2;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .domain {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 13px;
+      line-height: 1.12;
+      font-weight: 700;
+    }
+
+    .links.all .domain {
+      font-size: 10px;
+    }
+
+    .category-label {
+      margin-top: 2px;
+      display: block;
+      font-size: 8px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .source-frame {
+      min-height: 0;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .source-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .mobile-source {
+      display: none;
+    }
+
+    .sheet {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .content-sheet {
+      height: 100%;
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+    }
+
+    .thumb {
+      min-height: 0;
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .thumb span {
+      border-top: 1px solid var(--line);
+      padding: 4px 5px;
+      font-size: 9px;
+      line-height: 1;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #fff;
+    }
+
+    .source-list {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+      align-content: start;
+    }
+
+    .source-list a {
+      border-top: 1px solid var(--line);
+      padding-top: 6px;
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (max-height: 760px) {
+      :root {
+        --pad: 14px;
+        --header: 112px;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      .section-title {
+        font-size: 24px;
+      }
+
+      .domain {
+        font-size: 13px;
+      }
+
+      .links.all .domain {
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 980px) {
+      :root {
+        --pad: 12px;
+        --header: 164px;
+      }
+
+      header {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px 16px 10px;
+      }
+
+      .tabs {
+        justify-content: flex-start;
+        max-width: none;
+        gap: 5px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .meta {
+        font-size: 9px;
+        gap: 9px;
+      }
+
+      .tab {
+        font-size: 9px;
+        min-height: 25px;
+        padding: 7px 8px;
+      }
+
+      .content {
+        padding: 12px 16px;
+        gap: 8px;
+      }
+
+      .intro {
+        display: none;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .aside {
+        display: none;
+      }
+
+      .links {
+        grid-template-columns: repeat(2, minmax(150px, 1fr));
+      }
+
+      .links.has-mobile-source {
+        grid-template-rows: repeat(5, min-content) minmax(0, 1fr);
+      }
+
+      .mobile-source {
+        grid-column: 1 / -1;
+        min-height: 0;
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: #fff;
+      }
+
+      .mobile-source img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .links.all {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 3px 6px;
+      }
+
+      .links.all .link {
+        grid-template-columns: 16px minmax(0, 1fr);
+        gap: 4px;
+        padding-top: 3px;
+      }
+
+      .links.all .domain {
+        font-size: 9px;
+        line-height: 1.08;
+      }
+
+      .links.all .category-label {
+        font-size: 7px;
+      }
+
+      .links.all .index {
+        font-size: 7px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="title">
+        <h1>80 Sites<br>for Designers</h1>
+        <div class="meta">
+          <a href="https://x.com/UiSavior/status/2052301580410511543" target="_blank" rel="noreferrer">X thread by @UiSavior</a>
+          <span>12 screenshots</span>
+          <span>80 visible links</span>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Categories"></nav>
+    </header>
+
+    <main>
+      <section class="content">
+        <div>
+          <p class="kicker" id="kicker">Directory</p>
+          <h2 class="section-title" id="sectionTitle">All categories</h2>
+          <p class="intro" id="intro">Swiss-style link board extracted from the screenshots. Pick a tab to focus the list and source image.</p>
+        </div>
+        <div class="links all" id="links"></div>
+      </section>
+
+      <aside class="aside">
+        <div>
+          <p class="kicker" id="asideKicker">Source screenshots</p>
+          <h2 class="section-title" id="asideTitle">Thread stack</h2>
+        </div>
+        <div class="sheet" id="sourceView"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const categories = [
+      {
+        id: "colors",
+        tab: "Colors",
+        title: "Color palette",
+        screenshot: "slide-02.jpg",
+        links: [
+          "coolors.co",
+          "colorhunt.co",
+          "color.adobe.com",
+          "paletton.com",
+          "colormind.io",
+          "happyhues.co",
+          "colorzilla.com",
+          "material.io/resources/color",
+          "colorhexa.com",
+          "design-seeds.com"
+        ]
+      },
+      {
+        id: "mockups",
+        tab: "Mockups",
+        title: "Mockups",
+        screenshot: "slide-03.jpg",
+        links: [
+          "freepik.com",
+          "smartmockups.com",
+          "freebiesbug.com",
+          "365psd.com",
+          "mockupbro.com",
+          "photopea.com",
+          "graphicsfamily.com",
+          "placeit.com",
+          "unblast.com",
+          "pixeden.com"
+        ]
+      },
+      {
+        id: "icons",
+        tab: "Icons",
+        title: "Icons",
+        screenshot: "slide-04.jpg",
+        links: [
+          "flaticon.com",
+          "icons8.com",
+          "iconfinder.com",
+          "thenounproject.com",
+          "fontawesome.com",
+          "iconmonstr.com",
+          "streamlineicons.com",
+          "feathericons.com",
+          "heroicons.com",
+          "material.io/resources/icons"
+        ]
+      },
+      {
+        id: "fonts",
+        tab: "Fonts",
+        title: "Fonts",
+        screenshot: "slide-05.jpg",
+        links: [
+          "dafont.com",
+          "fontspace.com",
+          "fontspring.com",
+          "urbanfonts.com",
+          "1001fonts.com",
+          "fontsquirrel.com",
+          "pixabay.com",
+          "abstractfonts.com",
+          "befonts.com",
+          "fontm.com"
+        ]
+      },
+      {
+        id: "pngs",
+        tab: "PNGs",
+        title: "PNGs",
+        screenshot: "slide-06.jpg",
+        links: [
+          "toppng.com",
+          "pngegg.com",
+          "flaticon.com",
+          "icons8.com",
+          "pngtree.com",
+          "vexels.com",
+          "kindpng.com",
+          "pngplay.com",
+          "freepngs.com",
+          "pikpng.com"
+        ]
+      },
+      {
+        id: "stock",
+        tab: "Stock",
+        title: "Stock images",
+        screenshot: "slide-09.jpg",
+        links: [
+          "unsplash.com",
+          "pexels.com",
+          "pixabay.com",
+          "freepik.com",
+          "reshot.com",
+          "stocksnap.io",
+          "kaboompics.com",
+          "picjumbo.com",
+          "pikwizard.com",
+          "gratisography.com"
+        ]
+      },
+      {
+        id: "illustrations",
+        tab: "Illustrations",
+        title: "Illustrations",
+        screenshot: "slide-10.jpg",
+        links: [
+          "undraw.co",
+          "icons8.com/illustrations",
+          "drawkit.com",
+          "storyset.com",
+          "blush.design",
+          "openpeeps.com",
+          "manypixels.co",
+          "ls.graphics/illustrations",
+          "vecteezy.com",
+          "freepik.com"
+        ]
+      },
+      {
+        id: "inspiration",
+        tab: "Inspiration",
+        title: "Design inspiration",
+        screenshot: "slide-11.jpg",
+        links: [
+          "behance.com",
+          "dribbble.com",
+          "pinterest.com",
+          "awwwards.com",
+          "land-book.com",
+          "mobbin.com",
+          "uigarage.net",
+          "collectui.com",
+          "inspirationgrid.com",
+          "designinspiration.com"
+        ]
+      }
+    ];
+
+    const screenshots = [
+      { label: "Cover", src: "slide-01.jpg", tweet: "2052301580410511543" },
+      { label: "Colors", src: "slide-02.jpg", tweet: "2052301608533270732" },
+      { label: "Mockups", src: "slide-03.jpg", tweet: "2052301642708439445" },
+      { label: "Icons", src: "slide-04.jpg", tweet: "2052301674073497729" },
+      { label: "Fonts", src: "slide-05.jpg", tweet: "2052301704666710315" },
+      { label: "PNGs", src: "slide-06.jpg", tweet: "2052301743069802806" },
+      { label: "Fonts copy", src: "slide-07.jpg", tweet: "2052301776418668553" },
+      { label: "PNGs copy", src: "slide-08.jpg", tweet: "2052301812573536297" },
+      { label: "Stock", src: "slide-09.jpg", tweet: "2052301851110846799" },
+      { label: "Illustrations", src: "slide-10.jpg", tweet: "2052302046674497604" },
+      { label: "Inspiration", src: "slide-11.jpg", tweet: "2052302235065815463" },
+      { label: "Save", src: "slide-12.jpg", tweet: "2052302582027014358" }
+    ];
+
+    const tabs = [
+      { id: "all", tab: "All" },
+      ...categories,
+      { id: "screens", tab: "Screens" }
+    ];
+
+    const tabsNode = document.querySelector(".tabs");
+    const linksNode = document.querySelector("#links");
+    const sourceNode = document.querySelector("#sourceView");
+    const titleNode = document.querySelector("#sectionTitle");
+    const introNode = document.querySelector("#intro");
+    const kickerNode = document.querySelector("#kicker");
+    const asideKickerNode = document.querySelector("#asideKicker");
+    const asideTitleNode = document.querySelector("#asideTitle");
+
+    function hrefFor(domain) {
+      return `https://${domain.replace(/^www\./, "")}`;
+    }
+
+    function linkItem(domain, index, category) {
+      const a = document.createElement("a");
+      a.className = "link";
+      a.href = hrefFor(domain);
+      a.target = "_blank";
+      a.rel = "noreferrer";
+      a.innerHTML = `<span class="index">${String(index).padStart(2, "0")}</span><span><span class="domain">${domain}</span>${category ? `<span class="category-label">${category}</span>` : ""}</span>`;
+      return a;
+    }
+
+    function renderTabs(activeId) {
+      tabsNode.innerHTML = "";
+      tabs.forEach((item) => {
+        const button = document.createElement("button");
+        button.className = "tab";
+        button.type = "button";
+        button.textContent = item.tab;
+        button.setAttribute("aria-selected", item.id === activeId ? "true" : "false");
+        button.addEventListener("click", () => render(item.id));
+        tabsNode.appendChild(button);
+      });
+    }
+
+    function renderSheet() {
+      sourceNode.className = "sheet";
+      sourceNode.innerHTML = "";
+      screenshots.forEach((shot, index) => {
+        sourceNode.appendChild(thumbItem(shot, index));
+      });
+    }
+
+    function thumbItem(shot, index) {
+      const tile = document.createElement("a");
+      tile.className = "thumb";
+      tile.href = `https://x.com/UiSavior/status/${shot.tweet}`;
+      tile.target = "_blank";
+      tile.rel = "noreferrer";
+      tile.innerHTML = `<img src="${shot.src}" alt="${shot.label} screenshot"><span>${String(index + 1).padStart(2, "0")} ${shot.label}</span>`;
+      return tile;
+    }
+
+    function renderSourceImage(category) {
+      sourceNode.className = "source-frame";
+      sourceNode.innerHTML = `<img src="${category.screenshot}" alt="${category.title} screenshot">`;
+    }
+
+    function renderAll() {
+      kickerNode.textContent = "Directory";
+      titleNode.textContent = "All categories";
+      introNode.textContent = "80 links grouped into eight design resource categories. Duplicated screenshots from the thread are preserved in the source stack.";
+      linksNode.className = "links all";
+      linksNode.innerHTML = "";
+      let i = 1;
+      categories.forEach((category) => {
+        category.links.forEach((domain) => {
+          linksNode.appendChild(linkItem(domain, i, category.title));
+          i += 1;
+        });
+      });
+      asideKickerNode.textContent = "Source screenshots";
+      asideTitleNode.textContent = "Thread stack";
+      renderSheet();
+    }
+
+    function renderCategory(category) {
+      kickerNode.textContent = "Category";
+      titleNode.textContent = category.title;
+      introNode.textContent = "Links are clickable and open in a new tab. The original screenshot for this category is shown on the right.";
+      linksNode.className = "links has-mobile-source";
+      linksNode.innerHTML = "";
+      category.links.forEach((domain, index) => linksNode.appendChild(linkItem(domain, index + 1)));
+      const mobileSource = document.createElement("div");
+      mobileSource.className = "mobile-source";
+      mobileSource.innerHTML = `<img src="${category.screenshot}" alt="${category.title} screenshot">`;
+      linksNode.appendChild(mobileSource);
+      asideKickerNode.textContent = "Source screenshot";
+      asideTitleNode.textContent = category.title;
+      renderSourceImage(category);
+    }
+
+    function renderScreens() {
+      kickerNode.textContent = "Screenshots";
+      titleNode.textContent = "Original thread images";
+      introNode.textContent = "All 12 screenshots downloaded from the X thread. Fonts and PNGs appear twice in the thread, so both copies are kept here.";
+      linksNode.className = "sheet content-sheet";
+      linksNode.innerHTML = "";
+      screenshots.forEach((shot, index) => {
+        linksNode.appendChild(thumbItem(shot, index));
+      });
+      asideKickerNode.textContent = "Source screenshots";
+      asideTitleNode.textContent = "All images";
+      renderSheet();
+    }
+
+    function render(activeId) {
+      renderTabs(activeId);
+      if (activeId === "all") {
+        renderAll();
+        return;
+      }
+      if (activeId === "screens") {
+        renderScreens();
+        return;
+      }
+      const category = categories.find((item) => item.id === activeId);
+      renderCategory(category);
+    }
+
+    render("all");
+  </script>
+</body>
+</html>
